@@ -1,0 +1,34 @@
+# =========================
+# Python & Virtual Environments
+# =========================
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+env/
+.env
+
+# =========================
+# Databricks & Spark
+# =========================
+derby.log
+metastore_db/
+spark-warehouse/
+.databricks/
+
+# =========================
+# Data & API Keys
+# =========================
+kaggle.json
+/tmp/
+/data/
+*.csv
+*.parquet
+
+# =========================
+# IDEs & OS Files
+# =========================
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
