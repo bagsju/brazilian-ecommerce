@@ -1,0 +1,59 @@
+bundle:
+  name: olist_ecommerce_pipeline
+
+resources:
+  jobs:
+    olist_medallion_pipeline:
+      name: "Olist E-Commerce Medallion Pipeline"
+      tasks:
+        # --- BRONZE LAYER ---
+        - task_key: "bronze_ingestion"
+          notebook_task:
+            notebook_path: "src/bronze/01_olist_ingestion.py"
+
+        # --- SILVER LAYER (Running in Parallel) ---
+        - task_key: "silver_customers"
+          depends_on:
+            - task_key: "bronze_ingestion"
+          notebook_task:
+            notebook_path: "src/silver/02_silver_customers.py"
+
+        - task_key: "silver_products"
+          depends_on:
+            - task_key: "bronze_ingestion"
+          notebook_task:
+            notebook_path: "src/silver/03_silver_products.py"
+
+        - task_key: "silver_sales"
+          depends_on:
+            - task_key: "bronze_ingestion"
+          notebook_task:
+            notebook_path: "src/silver/04_silver_sales.py"
+
+        # --- GOLD LAYER ---
+        - task_key: "gold_dim_customers"
+          depends_on:
+            - task_key: "silver_customers"
+          notebook_task:
+            notebook_path: "src/gold/05_gold_dim_customers.py"
+
+        - task_key: "gold_dim_products"
+          depends_on:
+            - task_key: "silver_products"
+          notebook_task:
+            notebook_path: "src/gold/06_gold_dim_products.py"
+
+        - task_key: "gold_fact_sales"
+          depends_on:
+            - task_key: "silver_sales"
+            - task_key: "gold_dim_customers"
+            - task_key: "gold_dim_products"
+          notebook_task:
+            notebook_path: "src/gold/07_gold_fact_sales.py"
+
+        # --- ANALYTICAL VIEWS ---
+        - task_key: "gold_analytical_ranking"
+          depends_on:
+            - task_key: "gold_fact_sales"
+          notebook_task:
+            notebook_path: "src/gold/08_gold_top_products_ranking.py"
