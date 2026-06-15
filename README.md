@@ -52,6 +52,36 @@ graph TD
     H -.->|Import| J[Power BI Desktop]:::bi
     I -.->|Import| J
 ```
+erDiagram
+    gold_fact_sales {
+        string order_id
+        string customer_id FK
+        string product_id FK
+        string seller_id
+        float item_price
+        float delivery_cost
+        float total_order_value
+        timestamp order_purchase_timestamp
+        int purchase_year
+        int purchase_month
+    }
+    gold_dim_customers {
+        string customer_id PK
+        string customer_unique_id
+        string customer_city
+        string customer_state
+    }
+    gold_dim_products {
+        string product_id PK
+        string product_category_name
+        float product_weight_g
+        float product_length_cm
+        float product_height_cm
+        float product_width_cm
+    }
+
+    gold_dim_customers ||--o{ gold_fact_sales : "links via customer_id"
+    gold_dim_products ||--o{ gold_fact_sales : "links via product_id"
 
 *(Note: Power BI Dashboard screens will be uploaded here shortly)*
 
